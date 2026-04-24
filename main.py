@@ -1,7 +1,6 @@
 import numpy as np
-import scipy.io
-from matplotlib import pyplot as plt
 from numpy import linalg as la
+from matplotlib import pyplot as plt
 from misc_functions import expMattern, nearestPD
 
 """
@@ -25,13 +24,17 @@ p = 1              # Matern smoothness parameter, nu = p + 1/2
 n = 8              # Number of random field components
 element_size = 10  # (stochastic) element size, usually identical to finite element size
 
-# Load random field data #
 
-mat1=scipy.io.loadmat("Data/Params_Lw_" +  str(Lw) +  ".mat")         # stored in arrays
-mat2=scipy.io.loadmat("Data/Rcoeff_Lw_" +  str(Lw) +  ".mat")
-bx_list = mat1['Params'][:,2] # correlation length list x-direction
-by_list = mat1['Params'][:,3]
-rcoeff_matrix = mat2['rcoeff_matrix'] # correlation coefficient matrix
+# Load random field data #
+filename = 'Data\Params' + str(Lw) + '.txt'
+Params = np.loadtxt(filename,delimiter=',')
+bx_list = Params[:,2] # list of correlation lengths in x direction for each random field component
+by_list = Params[:,3]
+mean_list = Params[:,0] # list of means [optional]
+sdev_list = Params[:,1] # list of standard deviations [optional]
+filename = 'Data\Rcoeff_Lw_' + str(Lw) + '.txt'
+rcoeff_matrix = np.loadtxt(filename,delimiter=',')
+
 
 ########################## Generate stochastic element grid ##############################
 tol = 0.000001
@@ -76,7 +79,10 @@ RF = np.matmul(VC,np.matmul(np.sqrt(DC),UC)); # standard normal RF containing al
 ############### Extract individual RFs ########################
 RFs = np.zeros((nw,n))
 for i in range (0,n):
-    RFs[:,i] = RF[(i)*nw:(i+1)*nw]
+    RFs[:,i] = RF[(i)*nw:(i+1)*nw] # standard normal random field component
+    #RFs[:,i] = mean_list[i] + sdev_list[i]*RFs[:,i] # normal random field component using mean and s.dev from data
+
+
 
 A11 = RFs[:,0].reshape((nw2,nw1)) # random field of A11 component in matrix form
 A22 = RFs[:,1].reshape((nw2,nw1))
