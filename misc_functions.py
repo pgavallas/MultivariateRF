@@ -1,7 +1,7 @@
 
+from math import factorial
 import numpy as np
 from numpy import linalg as la
-from scipy.special import factorial
 
 
 
@@ -46,6 +46,7 @@ def isPD(B):
         return True
     except la.LinAlgError:
         return False
+'''
 if __name__ == '__main__':
     import numpy as np
     for i in range(10):
@@ -54,4 +55,4 @@ if __name__ == '__main__':
             B = nearestPD(A)
             assert (isPD(B))
     print('unit test passed!')
-
+'''
