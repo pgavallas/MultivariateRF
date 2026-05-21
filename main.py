@@ -47,12 +47,8 @@ xc_array,yc_array= np.meshgrid(xc,yc)         # stochastic element grid points
 x,y= xc_array.flatten(),yc_array.flatten()
 
 # calculate all distances in matrix form, statistically anisotropic field #
-dist_x = np.zeros((nw,nw))
-dist_y = np.zeros((nw,nw))
-for i in range(0,nw):
-    for j in range(0,nw):
-        dist_x[i,j]= abs(x[i]-x[j])
-        dist_y[i,j]= abs(y[i]-y[j])
+dist_x = abs(x[:,None] - x[None,:]) # distance matrix in x direction
+dist_y = abs(y[:,None] - y[None,:]) # distance matrix in y direction
 
 ############################### Compute correlation matrix based on distance matrix ############################################
 

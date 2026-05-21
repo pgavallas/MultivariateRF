@@ -24,6 +24,8 @@ def nearestPD(A):
     [2] N.J. Higham, "Computing a nearest symmetric positive semidefinite
     matrix" (1988): https://doi.org/10.1016/0024-3795(88)90223-6
     """
+    if isPD(A):
+        return A
     B = (A + A.T) / 2
     _, s, V = la.svd(B)
     H = np.dot(V.T, np.dot(np.diag(s), V))
