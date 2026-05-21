@@ -4,7 +4,7 @@
 - Domain size ($Lx,Ly$)
 - **Random field data**:
 - Number of cross-correlated random fields $n$
-- Vectors containings the means, standard deviations, correlation lengths ($x$ and $y$ directions)
+- Vectors containing the means, standard deviations, correlation lengths ($x$ and $y$ directions)
 - Cross correlation coefficient matrix
 - Matern smoothness parameter for the adopted Matern kernel
 
